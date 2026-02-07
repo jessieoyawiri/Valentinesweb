@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .image-container {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #e91e63;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.3);
+        }
+
+        .couple-images {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .couple-images img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #e91e63;
+        }
+
+        .heart-icon {
+            font-size: 3em;
+            color: #e91e63;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.3em;
+            color: #555;
+            margin: 20px 0;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .no-btn {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .no-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-3px);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+            color: white;
+            margin-top: 20px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .couple-images img {
+                width: 140px;
+                height: 140px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Question Screen -->
+        <div id="questionScreen" class="screen active">
+            <h1>Babe, Will You Be My Valentine? 💕</h1>
+            <div class="image-container">
+                <img src="her-image.jpg" class="profile-image" alt="Your Beautiful Girlfriend">
+            </div>
+            <div class="button-container">
+                <button class="yes-btn" onclick="showYesScreen()">Yes! 💖</button>
+                <button class="no-btn" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <!-- Yes Screen -->
+        <div id="yesScreen" class="screen">
+            <div id="captureArea">
+                <h1>Thank You For Being My Val! 💕</h1>
+                <div class="couple-images">
+                    <img src="her-image.jpg" alt="Her">
+                    <div class="heart-icon">❤️</div>
+                    <img src="my-image.jpg" alt="Me">
+                </div>
+                <p>I'm the luckiest person in the world! 💕</p>
+            </div>
+            <div class="button-container">
+                <button class="download-btn" onclick="downloadImage()">Download 📥</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include html2canvas library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showYesScreen() {
+            showScreen('yesScreen');
+        }
+
+        function handleNo() {
+            // Add shake animation to the container
+            const container = document.querySelector('.container');
+            container.classList.add('shake');
+            
+            // Remove shake class after animation ends
+            setTimeout(() => {
+                container.classList.remove('shake');
+            }, 500);
+            
+            // The question screen stays active - no screen change!
+            // She has to click Yes eventually 😊
+        }
+
+        function downloadImage() {
+            const captureArea = document.getElementById('captureArea');
+            const downloadBtn = document.querySelector('.download-btn');
+            
+            // Hide download button temporarily
+            downloadBtn.style.display = 'none';
+            
+            // Use html2canvas to capture the success screen
+            html2canvas(captureArea, {
+                backgroundColor: '#ffffff',
+                scale: 2, // Higher quality
+                logging: false
+            }).then(canvas => {
+                // Convert canvas to blob
+                canvas.toBlob(function(blob) {
+                    // Create download link
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'our-valentine-' + new Date().getTime() + '.png';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    
+                    // Show download button again
+                    downloadBtn.style.display = 'inline-block';
+                });
+            });
+        }
+    </script>
+</body>
+</html>
